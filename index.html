@@ -32,14 +32,21 @@
 			min-height: 100vh;
 		}
 
+		:root {
+			--env-prod: #58c58a;
+			--env-dev: #5a9fe0;
+			--env-admin: #e0625a;
+			--env-archived: #7a7280;
+		}
+
 		.page {
-			max-width: 960px;
+			max-width: 1400px;
 			margin: 0 auto;
-			padding: 32px 16px 64px;
+			padding: 32px 24px 64px;
 		}
 
 		.header {
-			margin-bottom: 24px;
+			margin-bottom: 20px;
 		}
 
 		h1 {
@@ -56,10 +63,43 @@
 			color: var(--muted);
 		}
 
+		.legend {
+			display: flex;
+			gap: 18px;
+			margin: 14px 0 24px;
+			font-size: 0.85rem;
+			color: var(--muted);
+			flex-wrap: wrap;
+		}
+
+		.legend span {
+			display: inline-flex;
+			align-items: center;
+			gap: 6px;
+		}
+
+		.legend .dot {
+			width: 10px;
+			height: 10px;
+			border-radius: 50%;
+			display: inline-block;
+		}
+
+		.legend .dot.env-prod { background: var(--env-prod); }
+		.legend .dot.env-dev { background: var(--env-dev); }
+		.legend .dot.env-admin { background: var(--env-admin); }
+		.legend .dot.env-archived { background: var(--env-archived); }
+
 		.sections {
 			display: grid;
-			grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-			gap: 16px;
+			grid-template-columns: repeat(2, 1fr);
+			gap: 18px;
+		}
+
+		@media (max-width: 860px) {
+			.sections {
+				grid-template-columns: 1fr;
+			}
 		}
 
 		.card {
@@ -82,26 +122,43 @@
 			margin: 0;
 			padding: 0;
 			display: grid;
-			gap: 10px;
+			gap: 8px;
 		}
 
-		.link-list a {
+		.link-item {
 			display: block;
 			text-decoration: none;
-			color: var(--accent);
-			padding: 8px 10px;
-			border-radius: 8px;
-			border: 1px solid #563041;
-			background: rgba(56, 27, 44, 0.52);
-			transition: background-color 140ms ease, border-color 140ms ease, transform 140ms ease;
+			padding: 8px 10px 8px 12px;
+			border-radius: 6px;
+			border-left: 3px solid transparent;
+			background: rgba(56, 27, 44, 0.28);
+			transition: background-color 140ms ease, border-color 140ms ease;
 		}
 
-		.link-list a:hover,
-		.link-list a:focus-visible {
-			background: rgba(91, 34, 60, 0.62);
-			border-color: #96526c;
-			transform: translateY(-1px);
+		.link-item.env-prod { border-left-color: var(--env-prod); }
+		.link-item.env-dev { border-left-color: var(--env-dev); }
+		.link-item.env-admin { border-left-color: var(--env-admin); }
+		.link-item.env-archived { border-left-color: var(--env-archived); opacity: 0.7; }
+
+		.link-item:hover,
+		.link-item:focus-visible {
+			background: rgba(91, 34, 60, 0.5);
 			outline: none;
+		}
+
+		.link-item .label {
+			display: block;
+			color: var(--text);
+			font-weight: 600;
+		}
+
+		.link-item .url {
+			display: block;
+			margin-top: 2px;
+			color: var(--accent);
+			font-family: "Consolas", "SFMono-Regular", Menlo, monospace;
+			font-size: 0.78rem;
+			word-break: break-all;
 		}
 
 		.hint {
@@ -120,52 +177,96 @@
 		<header class="header">
 			<h1>When Qord gets bored</h1>
 			<p class="subtitle">An index page for all PoD-related projects Qord helps with. This is as much to keep me straight and organized as it is anything else.</p>
+			<div class="legend">
+				<span><span class="dot env-prod"></span>Production</span>
+				<span><span class="dot env-dev"></span>Test / Dev</span>
+				<span><span class="dot env-admin"></span>Admin</span>
+				<span><span class="dot env-archived"></span>Archived / Abandoned</span>
+			</div>
 		</header>
 
 		<section class="sections" aria-label="Project link groups">
-			<article class="card" id="production-section">
-				<h2>Production Sites</h2>
+			<article class="card" id="build-planner-section">
+				<h2>Build Planner &amp; Synth</h2>
 				<ul class="link-list">
-					<li><a href="https://build.pathofdiablo.com/">PoD Build Planner, originally by BetweenWalls, maintained by PoD volunteers</a></li>
-					<li><a href="https://trends.pathofdiablo.com/">Trends analytics and reporting</a></li>
-					<li><a href="https://pathofdiablo.com/runewizard/">PoD Runewizard, maintained by PoD volunteers</a></li>
-					<li><a href="https://qordwasalreadytaken.github.io/pod-stats/ranking.html">PoD Order of Sanctuary, Sethy's awards and achievements</a></li>
-                    <li><a href="https://qordwasalreadytaken.github.io/filterbird/">PoD FilterPhoenix, originally by BetweenWalls, maintained-ish by PoD volunteers</a></li>
-                    <li><a href="https://qordwasalreadytaken.github.io/PoD-WikiHelper/">PoD WikiHelper, makes editing skill changes for the wiki easier</a></li>
-                    <li><a href="https://qordwasalreadytaken.github.io/path-of-diablo-planner/synth-maker.html">PoD Synth Maker, simulate synth items</a></li>
-                    <li><a href="https://raw.githubusercontent.com/qordwasalreadytaken/PoD-Things/main/LootFilter/qordsfilter.filter">Qord's Filter, direct link to my loot filter</a></li>
+					<li><a class="link-item env-prod" href="https://build.pathofdiablo.com/"><span class="label">PoD Build Planner, originally by BetweenWalls, maintained by PoD volunteers</span><span class="url">https://build.pathofdiablo.com/</span></a></li>
+					<li><a class="link-item env-prod" href="https://qordwasalreadytaken.github.io/path-of-diablo-planner/synth-maker.html"><span class="label">PoD Synth Maker, simulate synth items</span><span class="url">https://qordwasalreadytaken.github.io/path-of-diablo-planner/synth-maker.html</span></a></li>
+					<li><a class="link-item env-dev" href="https://qordwasalreadytaken.github.io/path-of-diablo-planner/index.html"><span class="label">Test site for the PoD build planner, this is where I break things</span><span class="url">https://qordwasalreadytaken.github.io/path-of-diablo-planner/index.html</span></a></li>
 				</ul>
 			</article>
 
-			<article class="card" id="test-section">
-				<h2>Test & Development Sites</h2>
+			<article class="card" id="trends-section">
+				<h2>Trends Analytics</h2>
 				<ul class="link-list">
-					<li><a href="https://qordwasalreadytaken.github.io/pod-stats/Home.html">Heavy testing site for Trends reporting</a></li>
-                    <li><a href="https://qordwasalreadytaken.github.io/pod-auto-test/">Test site for Trends automations only</a></li>
-					<li><a href="https://qordwasalreadytaken.github.io/path-of-diablo-planner/index.html">Test site for the PoD build planner, this is where I break things</a></li>
-					<li><a href="https://qordwasalreadytaken.github.io/filter-builder/filter-builder.html">Visual Point & Click Filter Builder</a></li>
-                    <li><a href="https://qordwasalreadytaken.github.io/PoD-History-Builder/synth-viewer.html">Deprecated Synth item viewer</a></li>
-                    <li><a href="https://qordwasalreadytaken.github.io/PoD-History-Builder/synth-viewer2.html">Better Synth item viewer</a></li>
-					<li><a href="https://qordwasalreadytaken.github.io/PoD-History-Builder/search.html">Deprecated History builder using build planner links to import data, not great and kinda buggy</a></li>
-					<li><a href="https://qordwasalreadytaken.github.io/PoD-History-Builder/new-history/wayback.html">Better history builder that doesn't rely on wonky build planner imports</a></li>
-					<li><a href="https://qordwasalreadytaken.github.io/PoDBuildExplorer/Builds.html">Build Explorer, a different way to look at character buids in use</a></li>
-					<li><a href="https://qordwasalreadytaken.github.io/pod-population/">PoD Popuation Watcher, counting public vs private games and players</a></li>
-					<li><a href="https://qordwasalreadytaken.github.io/pod-population/activity.html">Sibling of PoD Popuation Watcher, focus on public games</a></li>
-					<li><a href="https://qordwasalreadytaken.github.io/PoD-History-Builder/class-counts-over-time/history-dash.html">PoD Class counts over time, a look a class distribution over time</a></li>
-					<li><a href="https://qordwasalreadytaken.github.io/My-PoD-Characters/">Test Project - Personal character Archive</a></li>
-					<li><a href="https://qordwasalreadytaken.github.io/My-PoD-Characters/links.html">Test Project - Personal character Archive links</a></li>
-					<li><a href="https://qordwasalreadytaken.github.io/My-PoD-Characters/character.html">Test Project - Personal character Archive character display pages</a></li>
+					<li><a class="link-item env-prod" href="https://trends.pathofdiablo.com/"><span class="label">Trends analytics and reporting</span><span class="url">https://trends.pathofdiablo.com/</span></a></li>
+					<li><a class="link-item env-dev" href="https://qordwasalreadytaken.github.io/pod-stats/Home.html"><span class="label">Heavy testing site for Trends reporting</span><span class="url">https://qordwasalreadytaken.github.io/pod-stats/Home.html</span></a></li>
+					<li><a class="link-item env-dev" href="https://qordwasalreadytaken.github.io/pod-auto-test/"><span class="label">Test site for Trends automations only</span><span class="url">https://qordwasalreadytaken.github.io/pod-auto-test/</span></a></li>
+					<li><a class="link-item env-dev" href="https://qordwasalreadytaken.github.io/pod-stats/new-ideas/newitems.html?m=sc"><span class="label">New JS item reporting</span><span class="url">https://qordwasalreadytaken.github.io/pod-stats/new-ideas/newitems.html?m=sc</span></a></li>
+					<li><a class="link-item env-dev" href="https://qordwasalreadytaken.github.io/pod-stats/new-ideas/class-test.html?m=sc"><span class="label">New JS class reporting</span><span class="url">https://qordwasalreadytaken.github.io/pod-stats/new-ideas/class-test.html?m=sc</span></a></li>
+				</ul>
+			</article>
+
+			<article class="card" id="oos-section">
+				<h2>Order of Sanctuary</h2>
+				<ul class="link-list">
+					<li><a class="link-item env-prod" href="https://qordwasalreadytaken.github.io/pod-stats/ranking.html"><span class="label">PoD Order of Sanctuary, Sethy's awards and achievements</span><span class="url">https://qordwasalreadytaken.github.io/pod-stats/ranking.html</span></a></li>
+				</ul>
+			</article>
+
+			<article class="card" id="runewizard-section">
+				<h2>Runewizard &amp; Wiki</h2>
+				<ul class="link-list">
+					<li><a class="link-item env-prod" href="https://pathofdiablo.com/runewizard/"><span class="label">PoD Runewizard, maintained by PoD volunteers</span><span class="url">https://pathofdiablo.com/runewizard/</span></a></li>
+					<li><a class="link-item env-prod" href="https://qordwasalreadytaken.github.io/PoD-WikiHelper/"><span class="label">PoD WikiHelper, makes editing skill changes for the wiki easier</span><span class="url">https://qordwasalreadytaken.github.io/PoD-WikiHelper/</span></a></li>
+				</ul>
+			</article>
+
+			<article class="card" id="filter-section">
+				<h2>Loot Filter Tools</h2>
+				<ul class="link-list">
+					<li><a class="link-item env-prod" href="https://qordwasalreadytaken.github.io/filterbird/"><span class="label">PoD FilterPhoenix, originally by BetweenWalls, maintained-ish by PoD volunteers</span><span class="url">https://qordwasalreadytaken.github.io/filterbird/</span></a></li>
+					<li><a class="link-item env-prod" href="https://raw.githubusercontent.com/qordwasalreadytaken/PoD-Things/main/LootFilter/qordsfilter.filter"><span class="label">Qord's Filter, direct link to my loot filter</span><span class="url">https://raw.githubusercontent.com/qordwasalreadytaken/PoD-Things/main/LootFilter/qordsfilter.filter</span></a></li>
+					<li><a class="link-item env-dev" href="https://qordwasalreadytaken.github.io/filter-builder/filter-builder.html"><span class="label">Visual Point & Click Filter Builder</span><span class="url">https://qordwasalreadytaken.github.io/filter-builder/filter-builder.html</span></a></li>
+				</ul>
+			</article>
+
+			<article class="card" id="history-builder-section">
+				<h2>History Builder &amp; Synth Viewers</h2>
+				<ul class="link-list">
+					<li><a class="link-item env-dev" href="https://qordwasalreadytaken.github.io/PoD-History-Builder/new-history/wayback.html"><span class="label">Better history builder that doesn't rely on wonky build planner imports</span><span class="url">https://qordwasalreadytaken.github.io/PoD-History-Builder/new-history/wayback.html</span></a></li>
+					<li><a class="link-item env-archived" href="https://qordwasalreadytaken.github.io/PoD-History-Builder/search.html"><span class="label">Deprecated History builder using build planner links to import data, not great and kinda buggy</span><span class="url">https://qordwasalreadytaken.github.io/PoD-History-Builder/search.html</span></a></li>
+					<li><a class="link-item env-dev" href="https://qordwasalreadytaken.github.io/PoD-History-Builder/synth-viewer2.html"><span class="label">Better Synth item viewer</span><span class="url">https://qordwasalreadytaken.github.io/PoD-History-Builder/synth-viewer2.html</span></a></li>
+					<li><a class="link-item env-archived" href="https://qordwasalreadytaken.github.io/PoD-History-Builder/synth-viewer.html"><span class="label">Deprecated Synth item viewer</span><span class="url">https://qordwasalreadytaken.github.io/PoD-History-Builder/synth-viewer.html</span></a></li>
+					<li><a class="link-item env-dev" href="https://qordwasalreadytaken.github.io/PoD-History-Builder/class-counts-over-time/history-dash.html"><span class="label">PoD Class counts over time, a look a class distribution over time</span><span class="url">https://qordwasalreadytaken.github.io/PoD-History-Builder/class-counts-over-time/history-dash.html</span></a></li>
+				</ul>
+			</article>
+
+			<article class="card" id="population-section">
+				<h2>Population &amp; Build Explorer</h2>
+				<ul class="link-list">
+					<li><a class="link-item env-dev" href="https://qordwasalreadytaken.github.io/pod-population/"><span class="label">PoD Popuation Watcher, counting public vs private games and players</span><span class="url">https://qordwasalreadytaken.github.io/pod-population/</span></a></li>
+					<li><a class="link-item env-dev" href="https://qordwasalreadytaken.github.io/pod-population/activity.html"><span class="label">Sibling of PoD Popuation Watcher, focus on public games</span><span class="url">https://qordwasalreadytaken.github.io/pod-population/activity.html</span></a></li>
+					<li><a class="link-item env-dev" href="https://qordwasalreadytaken.github.io/PoDBuildExplorer/Builds.html"><span class="label">Build Explorer, a different way to look at character buids in use</span><span class="url">https://qordwasalreadytaken.github.io/PoDBuildExplorer/Builds.html</span></a></li>
+				</ul>
+			</article>
+
+			<article class="card" id="my-characters-section">
+				<h2>Personal Character Archive</h2>
+				<ul class="link-list">
+					<li><a class="link-item env-dev" href="https://qordwasalreadytaken.github.io/My-PoD-Characters/"><span class="label">Test Project - Personal character Archive</span><span class="url">https://qordwasalreadytaken.github.io/My-PoD-Characters/</span></a></li>
+					<li><a class="link-item env-dev" href="https://qordwasalreadytaken.github.io/My-PoD-Characters/links.html"><span class="label">Test Project - Personal character Archive links</span><span class="url">https://qordwasalreadytaken.github.io/My-PoD-Characters/links.html</span></a></li>
+					<li><a class="link-item env-dev" href="https://qordwasalreadytaken.github.io/My-PoD-Characters/character.html"><span class="label">Test Project - Personal character Archive character display pages</span><span class="url">https://qordwasalreadytaken.github.io/My-PoD-Characters/character.html</span></a></li>
 				</ul>
 			</article>
 		</section>
-        <br>
-		<section class="sections" aria-label="Project link groups">
-			<article class="card" id="admin-section" hidden>
+
+		<section class="sections" aria-label="Admin section" style="margin-top: 18px;">
+			<article class="card" id="admin-section" hidden style="grid-column: 1 / -1;">
 				<h2>Admin Sites</h2>
 				<ul class="link-list">
-					<li><a href="https://qordwasalreadytaken.github.io/PoD-History-Builder/new-history/wayback.html?admin=1">Better history builder that shows recently changed characters</a></li>
-					<li><a href="https://qordwasalreadytaken.github.io/pod-stats/ranking-xp-breakdown.html">PoD Order of Sanctuary, showing breakdown of XP</a></li>
-					<li><a href="https://qordwasalreadytaken.github.io/pod-stats/ranking-noitems.html">PoD Order of Sanctuary, ranking without items</a></li>
+					<li><a class="link-item env-admin" href="https://qordwasalreadytaken.github.io/PoD-History-Builder/new-history/wayback.html?admin=1"><span class="label">Better history builder that shows recently changed characters</span><span class="url">https://qordwasalreadytaken.github.io/PoD-History-Builder/new-history/wayback.html?admin=1</span></a></li>
+					<li><a class="link-item env-admin" href="https://qordwasalreadytaken.github.io/pod-stats/ranking-xp-breakdown.html"><span class="label">PoD Order of Sanctuary, showing breakdown of XP</span><span class="url">https://qordwasalreadytaken.github.io/pod-stats/ranking-xp-breakdown.html</span></a></li>
+					<li><a class="link-item env-admin" href="https://qordwasalreadytaken.github.io/pod-stats/ranking-noitems.html"><span class="label">PoD Order of Sanctuary, ranking without items</span><span class="url">https://qordwasalreadytaken.github.io/pod-stats/ranking-noitems.html</span></a></li>
 				</ul>
 			</article>
 		</section>
