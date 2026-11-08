@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Path of Diablo — Community Videos</title>
+<style>
+:root {
+  --bg:#000; --panel:#1b1d20; --panel2:#22252a; --line:#34383f;
+  --text:#e8e8e8; --muted:#a4a8af; --gold:#d5a64b; --red:#a8433e;
+  --chip:#30343a; --green:#7ea889;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 Arial,Helvetica,sans-serif}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.shell{max-width:1180px;margin:auto;padding:28px 24px 60px}
+header{display:flex;align-items:center;justify-content:space-between;gap:20px;border-bottom:1px solid var(--line);padding:8px 0 22px;margin-bottom:28px}
+.brand{display:flex;align-items:center;gap:14px}
+.logo{display:block;width:180px;height:auto}
+.brand small{display:block;color:var(--muted);letter-spacing:2px;text-transform:uppercase;font-size:10px;margin-top:3px}
+.header-actions{display:flex;gap:10px;align-items:center}
+.btn{border:1px solid var(--line);background:#292c31;color:var(--text);padding:10px 15px;border-radius:0;font-weight:700}
+.btn:hover{border-color:var(--gold);color:#fff}
+.btn.primary{background:linear-gradient(#b8873b,#8c6128);border-color:#d2a253;color:#17130d}
+.hero{display:flex;justify-content:space-between;align-items:end;gap:30px;margin:30px 0}
+.eyebrow{color:var(--gold);font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:bold}
+h2{font: bold 34px Georgia,serif;margin:5px 0 8px}
+.hero p{color:var(--muted);margin:0;max-width:660px}
+.count{color:var(--muted);white-space:nowrap;font-size:13px}
+.count strong{font-size:24px;color:var(--gold);display:block;text-align:right}
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);padding:14px;border-radius:0;margin-bottom:24px}
+.search{flex:1;min-width:220px}
+.search input{width:100%;background:#111316;border:1px solid var(--line);border-radius:0;color:var(--text);padding:11px 12px}
+select{background:#111316;border:1px solid var(--line);color:var(--text);padding:10px;border-radius:0;min-width:160px}
+.filter-group{margin-bottom:20px}
+.filter-label{color:var(--muted);font-size:11px;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px}
+.tagbar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px}
+.tag{border:1px solid #41464e;background:var(--chip);color:#c4c8ce;border-radius:0;padding:5px 10px;font-size:12px}
+.tag.active,.tag:hover{border-color:var(--gold);color:#f0c875;background:#423522}
+.section-head{display:flex;align-items:center;gap:12px;margin:34px 0 15px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.section-head h3{font: bold 23px Georgia,serif;margin:0}
+.section-head .rule{height:1px;background:var(--line);flex:1}
+.section-head .total{font-size:12px;color:var(--muted)}
+.video-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.video-card{background:var(--panel);border:1px solid var(--line);border-radius:0;overflow:hidden;transition:.18s}
+.video-card:hover{transform:translateY(-2px);border-color:#806638}
+.thumb{height:155px;background:linear-gradient(135deg,#332a25,#17191c);position:relative;display:grid;place-items:center;color:#d4b16e;overflow:hidden}
+.thumb:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,#70503466,transparent 48%),linear-gradient(120deg,transparent 30%,#ffffff0b 50%,transparent 70%)}
+.play{width:48px;height:48px;border:1px solid #d6b36d;border-radius:0;display:grid;place-items:center;background:#111a;color:#e8c47a;font-size:19px;padding-left:3px;z-index:1}
+.thumb-label{position:absolute;bottom:9px;left:11px;font-size:10px;letter-spacing:1.5px;color:#d5c3a0;text-transform:uppercase}
+.duration{position:absolute;right:9px;bottom:8px;background:#090a0ccc;padding:2px 6px;border-radius:0;font-size:11px}
+.card-body{padding:14px}
+.card-body h4{font-size:16px;line-height:1.3;margin:0 0 7px}
+.meta{color:var(--muted);font-size:12px;margin-bottom:11px}
+.meta a{color:var(--gold);font-weight:bold}
+.meta a:hover{text-decoration:underline}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tags .tag{font-size:10px;padding:3px 7px}
+.card-foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #30343a;margin-top:13px;padding-top:10px;color:var(--muted);font-size:11px}
+.card-foot a{color:var(--gold);font-weight:bold}
+.empty{display:none;padding:28px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:0}
+.submit-view{display:none;max-width:760px;margin:25px auto}
+.form-panel{background:var(--panel);border:1px solid var(--line);padding:24px;border-radius:0}
+.form-panel h2{font-size:28px}
+.form-panel>p{color:var(--muted);margin-top:0}
+.field{margin:20px 0}
+.field label{display:block;font-weight:bold;font-size:13px;margin-bottom:7px;color:#d7d9dc}
+.field input,.field select,.field textarea{width:100%;background:#111316;border:1px solid var(--line);color:var(--text);padding:11px;border-radius:0}
+.field textarea{min-height:85px;resize:vertical}
+.hint{font-size:11px;color:var(--muted);margin-top:5px}
+.checks{display:flex;flex-wrap:wrap;gap:8px}
+.check{position:relative}
+.check input{position:absolute;opacity:0}
+.check span{display:block;border:1px solid #41464e;background:var(--chip);padding:7px 10px;border-radius:0;font-size:12px;color:#c4c8ce}
+.check input:checked+span{border-color:var(--gold);background:#423522;color:#f0c875}
+.form-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:25px}
+.notice{font-size:11px;color:var(--muted);max-width:390px}
+footer{border-top:1px solid var(--line);margin-top:55px;padding-top:18px;color:#777d85;font-size:11px;display:flex;justify-content:space-between;gap:20px}
+@media(max-width:850px){.video-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:580px){.shell{padding:18px 14px 40px}header,.hero{align-items:flex-start;flex-direction:column}.header-actions{width:100%}.header-actions button{flex:1}h2{font-size:29px}.video-grid{grid-template-columns:1fr}.thumb{height:185px}.count strong{text-align:left}.count{display:flex;gap:8px;align-items:center}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header>
+  <div class="brand"><img class="logo" src="pod-logo.png" alt="Path of Diablo"><div><small>Community video archive</small></div></div>
+  <div class="header-actions">
+    <button class="btn" id="browseBtn">Browse videos</button>
+    <button class="btn primary" id="submitBtn">＋ Submit a video</button>
+  </div>
+</header>
+
+<main id="browseView">
+  <div class="hero">
+    <div><div class="eyebrow">The community video showcase</div><h2>Player-made video content</h2><p>Build guides, boss runs, mapping highlights, and everything in between — videos made by the Path of Diablo community.</p></div>
+    <div class="count"><strong id="videoCount">12</strong> community videos</div>
+  </div>
+  <div class="toolbar">
+    <div class="search"><input id="search" type="search" placeholder="Search videos, accounts, or characters…"></div>
+    <select id="sort"><option value="newest">Recently added</option><option value="title">Title A–Z</option></select>
+  </div>
+  <div class="filter-group">
+    <div class="tagbar" id="classFilters" role="group" aria-label="Filter by class">
+      <button class="tag active" type="button" data-class="" aria-pressed="true">All classes</button>
+      <button class="tag" type="button" data-class="Amazon" aria-pressed="false">Amazon</button>
+      <button class="tag" type="button" data-class="Assassin" aria-pressed="false">Assassin</button>
+      <button class="tag" type="button" data-class="Barbarian" aria-pressed="false">Barbarian</button>
+      <button class="tag" type="button" data-class="Druid" aria-pressed="false">Druid</button>
+      <button class="tag" type="button" data-class="Necromancer" aria-pressed="false">Necromancer</button>
+      <button class="tag" type="button" data-class="Paladin" aria-pressed="false">Paladin</button>
+      <button class="tag" type="button" data-class="Sorceress" aria-pressed="false">Sorceress</button>
+    </div>
+  </div>
+  <div class="tagbar" id="tagFilters">
+    <button class="tag active" data-tag="">All videos</button>
+    <button class="tag" data-tag="Mapping">Mapping</button><button class="tag" data-tag="Build Guide">Build guide</button>
+    <button class="tag" data-tag="Ubers">Ubers</button><button class="tag" data-tag="DClone">DClone</button>
+    <button class="tag" data-tag="General Gameplay">General gameplay</button><button class="tag" data-tag="Leveling">Leveling</button>
+    <button class="tag" data-tag="Crafting">Crafting</button>
+  </div>
+  <div id="videoSections"></div>
+  <div class="empty" id="empty">No videos match those filters. Try another class or tag.</div>
+</main>
+
+<main class="submit-view" id="submitView">
+  <div class="eyebrow">Community contributions</div><h2>Submit a video</h2>
+  <p style="color:var(--muted)">Share something useful, impressive, or just plain fun with the Path of Diablo community.</p>
+  <form class="form-panel" id="videoForm">
+    <div class="field"><label for="videoTitle">Video title</label><input id="videoTitle" required maxlength="90" placeholder="e.g. Fireclaw Druid — T3 Mapping Showcase"><div class="hint">Keep it short and descriptive.</div></div>
+    <div class="field"><label for="videoUrl">Video link</label><input id="videoUrl" type="url" required placeholder="https://www.youtube.com/watch?v=…"><div class="hint">YouTube, Twitch VOD, or another publicly accessible video URL.</div></div>
+    <div class="field"><label for="videoClass">Class</label><select id="videoClass" required><option value="">Choose a class…</option><option>Amazon</option><option>Assassin</option><option>Barbarian</option><option>Druid</option><option>Necromancer</option><option>Paladin</option><option>Sorceress</option><option>Multiple / Other</option></select></div>
+    <div class="field"><label>Video tags</label><div class="checks" id="tagChoices">
+      <label class="check"><input type="checkbox" value="Mapping"><span>Mapping</span></label>
+      <label class="check"><input type="checkbox" value="Build Guide"><span>Build guide</span></label>
+      <label class="check"><input type="checkbox" value="Ubers"><span>Ubers</span></label>
+      <label class="check"><input type="checkbox" value="DClone"><span>DClone</span></label>
+      <label class="check"><input type="checkbox" value="General Gameplay"><span>General gameplay</span></label>
+      <label class="check"><input type="checkbox" value="Leveling"><span>Leveling</span></label>
+      <label class="check"><input type="checkbox" value="Crafting"><span>Crafting</span></label>
+      <label class="check"><input type="checkbox" value="Other"><span>Other</span></label>
+    </div><div class="hint">Choose all tags that apply.</div></div>
+    <div class="field"><label for="characterName">Character name <span style="color:var(--muted);font-weight:normal">(optional)</span></label><input id="characterName" maxlength="40" placeholder="Character featured in the video"></div>
+    <div class="field"><label for="description">Short description <span style="color:var(--muted);font-weight:normal">(optional)</span></label><textarea id="description" maxlength="240" placeholder="A little context about the video…"></textarea></div>
+    <div class="form-actions"><span class="notice">Submissions may be reviewed before appearing in the community archive.</span><div><button type="button" class="btn" id="cancelSubmit">Cancel</button> <button class="btn primary" type="submit">Submit video</button></div></div>
+  </form>
+</main>
+<footer><span>Path of Diablo · Community video archive</span></footer>
+</div>
+<script>
+const videos = [
+ {c:"Amazon",t:"Lightning Fury Amazon — T3 Mapping",account:"ExampleCreator",character:"LightningFury",date:"Nov 7, 2026",tags:["Mapping","Build Guide"],desc:"A look at a fast Javazon setup clearing high-tier maps.",url:"#"},
+ {c:"Amazon",t:"Bowazon Build Guide: Skills, Gear & Merc",account:"SanctuaryRunner",character:"Bowazon",date:"Nov 3, 2026",tags:["Build Guide","General Gameplay"],desc:"A full walkthrough of the build from leveling into endgame.",url:"#"},
+ {c:"Assassin",t:"Wake of Fire Assassin — Map Clear Showcase",account:"ShadowStep",character:"WakeOfFire",date:"Nov 6, 2026",tags:["Mapping","General Gameplay"],desc:"Fire traps in action across a variety of map layouts.",url:"#"},
+ {c:"Assassin",t:"Uber Tristram on a Kicksin",account:"ExampleCreator",character:"Kicksin",date:"Oct 29, 2026",tags:["Ubers","Build Guide"],desc:"Gear choices and a complete Uber encounter.",url:"#"},
+ {c:"Barbarian",t:"Whirlwind Barbarian T3 Map Run",account:"SpinToWin",character:"Whirlwind",date:"Nov 5, 2026",tags:["Mapping","General Gameplay"],desc:"A full map run with the gear shown at the end.",url:"#"},
+ {c:"Barbarian",t:"Barbarian Leveling — Fresh Start to Hell",account:"OldSchoolPoD",character:"FreshStart",date:"Oct 25, 2026",tags:["Leveling","Build Guide"],desc:"Route, skills, and early gear recommendations.",url:"#"},
+ {c:"Druid",t:"Fireclaw Druid vs. Uber Bosses",account:"OakSage",character:"Fireclaw",date:"Nov 7, 2026",tags:["Ubers","Build Guide"],desc:"A practical look at the setup and the fights.",url:"#"},
+ {c:"Druid",t:"T3 Mapping with Wind Druid",account:"OakSage",character:"WindDruid",date:"Oct 31, 2026",tags:["Mapping","General Gameplay"],desc:"Wind skills clearing a full map.",url:"#"},
+ {c:"Necromancer",t:"Poison Nova Necro — DClone Fight",account:"BoneCollector",character:"PoisonNova",date:"Nov 2, 2026",tags:["DClone","Build Guide"],desc:"Build overview followed by a DClone attempt.",url:"#"},
+ {c:"Necromancer",t:"Summon Necro: From Normal to Hell",account:"MinionMaster",character:"Summoner",date:"Oct 22, 2026",tags:["Leveling","Build Guide"],desc:"A beginner-friendly progression guide.",url:"#"},
+ {c:"Paladin",t:"FoH Paladin Mapping Showcase",account:"HolyBolt",character:"FistOfHeavens",date:"Nov 4, 2026",tags:["Mapping","General Gameplay"],desc:"Fast clears and a quick gear breakdown.",url:"#"},
+ {c:"Sorceress",t:"Blizzard Sorc — DClone Strategy",account:"ColdSnap",character:"Blizzard",date:"Oct 30, 2026",tags:["DClone","General Gameplay"],desc:"Positioning, skill rotation, and fight footage.",url:"#"}
+];
+const classes=["Amazon","Assassin","Barbarian","Druid","Necromancer","Paladin","Sorceress"];
+let activeTag="";
+const activeClasses=new Set();
+const sections=document.getElementById("videoSections");
+function render(){
+ const q=document.getElementById("search").value.toLowerCase();
+ let filtered=videos.filter(v=>(!activeClasses.size||activeClasses.has(v.c))&&(!activeTag||v.tags.includes(activeTag))&&(`${v.t} ${v.account} ${v.character||""} ${v.desc} ${v.c} ${v.tags.join(" ")}`.toLowerCase().includes(q)));
+ if(document.getElementById("sort").value==="title") filtered.sort((a,b)=>a.t.localeCompare(b.t));
+ sections.innerHTML="";
+ let count=0;
+ classes.forEach(c=>{
+  const items=filtered.filter(v=>v.c===c); if(!items.length)return; count+=items.length;
+  const section=document.createElement("section");
+  section.innerHTML=`<div class="section-head"><h3>${c}</h3><div class="rule"></div><span class="total">${items.length} video${items.length===1?"":"s"}</span></div><div class="video-grid"></div>`;
+  const grid=section.querySelector(".video-grid");
+  items.forEach(v=>{
+   const card=document.createElement("article");card.className="video-card";
+   card.innerHTML=`<a href="${v.url}" class="video-link" aria-label="Watch ${v.t}"><div class="thumb"><div class="play">▶</div><span class="thumb-label">${v.c} · Community video</span><span class="duration">VIDEO</span></div></a><div class="card-body"><h4>${v.t}</h4><div class="meta">By <a href="https://beta.pathofdiablo.com/account/${encodeURIComponent(v.account)}">${v.account}</a> &nbsp;·&nbsp; ${v.date}${v.character?` &nbsp;·&nbsp; <a href="https://beta.pathofdiablo.com/armory/?name=${encodeURIComponent(v.character)}">${v.character}</a>`:""}</div><div class="tags">${v.tags.map(t=>`<span class="tag">${t}</span>`).join("")}</div><div class="card-foot"><span>${v.desc}</span><a href="${v.url}">Watch ↗</a></div></div>`;
+   grid.appendChild(card);
+  });
+  sections.appendChild(section);
+ });
+ document.getElementById("videoCount").textContent=count;
+ document.getElementById("empty").style.display=count?"none":"block";
+}
+function show(view){
+ document.getElementById("browseView").style.display=view==="browse"?"block":"none";
+ document.getElementById("submitView").style.display=view==="submit"?"block":"none";
+ document.getElementById("browseBtn").style.display=view==="browse"?"none":"inline-block";
+ document.getElementById("submitBtn").style.display=view==="submit"?"none":"inline-block";
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+document.getElementById("browseBtn").onclick=()=>show("browse");
+document.getElementById("submitBtn").onclick=()=>show("submit");
+document.getElementById("cancelSubmit").onclick=()=>show("browse");
+["search","sort"].forEach(id=>document.getElementById(id).addEventListener(id==="search"?"input":"change",render));
+document.getElementById("classFilters").addEventListener("click",e=>{
+ const b=e.target.closest("button[data-class]");if(!b)return;
+ if(b.dataset.class==="") activeClasses.clear();
+ else if(activeClasses.has(b.dataset.class)) activeClasses.delete(b.dataset.class);
+ else activeClasses.add(b.dataset.class);
+ const hasClassFilter=activeClasses.size>0;
+ document.querySelectorAll("#classFilters button[data-class]").forEach(button=>{
+  const isActive=button.dataset.class===""
+   ? !hasClassFilter
+   : activeClasses.has(button.dataset.class);
+  button.classList.toggle("active",isActive);
+  button.setAttribute("aria-pressed",String(isActive));
+ });
+ render();
+});
+document.getElementById("tagFilters").addEventListener("click",e=>{
+ const b=e.target.closest("button[data-tag]");if(!b)return;
+ activeTag=b.dataset.tag;
+ document.querySelectorAll("#tagFilters .tag").forEach(x=>x.classList.toggle("active",x===b));render();
+});
+document.getElementById("videoForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const chosen=[...document.querySelectorAll("#tagChoices input:checked")].map(x=>x.value);
+ if(!chosen.length){alert("Please choose at least one tag.");return;}
+ alert("Mockup only: your submission would be sent for review here. The form is not connected to a backend.");
+});
+render();
+</script>
+</body>
+</html>
