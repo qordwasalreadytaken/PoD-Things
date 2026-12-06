@@ -175,6 +175,12 @@ window.PROJECT_LINKS = {
 					url: "https://qordwasalreadytaken.github.io/PoDBuildExplorer/Builds.html",
 					env: "dev",
 					github: ["https://github.com/qordwasalreadytaken/PoDBuildExplorer"]
+				},
+				{
+					label: "Community Video Content Showcase",
+					url: "https://qordwasalreadytaken.github.io/PoDBuildExplorer/videos.html",
+					env: "dev",
+					github: ["https://github.com/qordwasalreadytaken/PoDBuildExplorer"]
 				}
 			]
 		},
