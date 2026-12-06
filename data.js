@@ -99,7 +99,7 @@ window.PROJECT_LINKS = {
 					github: ["https://github.com/qordwasalreadytaken/PoD-Things"]
 				},
 				{
-					label: "Visual Point & Click Filter Builder",
+					label: "Visual Point & Click Filter Builder - New old school UI",
 					url: "https://qordwasalreadytaken.github.io/filter-builder/filter-builder.html",
 					env: "dev",
 					github: ["https://github.com/qordwasalreadytaken/filter-builder"]
@@ -159,25 +159,25 @@ window.PROJECT_LINKS = {
 			title: "Population &amp; Build Explorer",
 			items: [
 				{
-					label: "PoD Popuation Watcher, counting public vs private games and players",
+					label: "PoD Popuation Watcher, counting public vs private games and players - New old school UI",
 					url: "https://qordwasalreadytaken.github.io/pod-population/",
 					env: "dev",
 					github: ["https://github.com/qordwasalreadytaken/pod-population"]
 				},
 				{
-					label: "Sibling of PoD Popuation Watcher, focus on public games",
+					label: "Sibling of PoD Popuation Watcher, focus on public games - New old school UI",
 					url: "https://qordwasalreadytaken.github.io/pod-population/activity.html",
 					env: "dev",
 					github: ["https://github.com/qordwasalreadytaken/pod-population"]
 				},
 				{
-					label: "Build Explorer, a different way to look at character buids in use",
+					label: "Build Explorer, a different way to look at character buids in use - New old school UI",
 					url: "https://qordwasalreadytaken.github.io/PoDBuildExplorer/Builds.html",
 					env: "dev",
 					github: ["https://github.com/qordwasalreadytaken/PoDBuildExplorer"]
 				},
 				{
-					label: "Community Video Content Showcase",
+					label: "Community Video Content Showcase - New old school UI",
 					url: "https://qordwasalreadytaken.github.io/PoDBuildExplorer/videos.html",
 					env: "dev",
 					github: ["https://github.com/qordwasalreadytaken/PoDBuildExplorer"]
