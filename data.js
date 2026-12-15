@@ -195,7 +195,7 @@ window.PROJECT_LINKS = {
 					github: ["https://github.com/qordwasalreadytaken/My-PoD-Characters"]
 				},
 				{
-					label: "Test Project - Personal character Archive links",
+					label: "Test Project - Personal character Archive links - New old school UI",
 					url: "https://qordwasalreadytaken.github.io/My-PoD-Characters/links.html",
 					env: "dev",
 					github: []
