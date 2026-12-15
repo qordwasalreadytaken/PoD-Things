@@ -189,7 +189,7 @@ window.PROJECT_LINKS = {
 			title: "Personal Character Archive",
 			items: [
 				{
-					label: "Test Project - Personal character Archive",
+					label: "Test Project - Personal character Archive - New old school UI",
 					url: "https://qordwasalreadytaken.github.io/My-PoD-Characters/",
 					env: "dev",
 					github: ["https://github.com/qordwasalreadytaken/My-PoD-Characters"]
@@ -201,7 +201,7 @@ window.PROJECT_LINKS = {
 					github: []
 				},
 				{
-					label: "Test Project - Personal character Archive character display pages",
+					label: "Test Project - Personal character Archive character display pages - New old school UI",
 					url: "https://qordwasalreadytaken.github.io/My-PoD-Characters/character.html",
 					env: "dev",
 					github: []
