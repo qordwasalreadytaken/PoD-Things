@@ -12,7 +12,7 @@ window.PROJECT_LINKS = {
 					github: ["https://github.com/GreenDude120/path-of-diablo-planner"]
 				},
 				{
-					label: "PoD Synth Maker, simulate synth items",
+					label: "PoD Synth Maker, simulate synth items - New old school UI",
 					url: "https://qordwasalreadytaken.github.io/path-of-diablo-planner/synth-maker.html",
 					env: "prod",
 					github: ["https://github.com/qordwasalreadytaken/path-of-diablo-planner"]
