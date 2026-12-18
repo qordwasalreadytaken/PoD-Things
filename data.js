@@ -207,7 +207,19 @@ window.PROJECT_LINKS = {
 					github: []
 				}
 			]
-		}
+		},
+		{
+			id: "arreat-summit-section",
+			title: "Mirror of Arreat Summit",
+			items: [
+				{
+					label: "Personal mirror/archive of Arreat Summit without D2R changes",
+					url: "https://qordwasalreadytaken.github.io/arreatsummit/index.htm",
+					env: "prod",
+					github: ["https://github.com/qordwasalreadytaken/arreatsummit"]
+				}
+			]
+		}		
 	],
 	adminSection: {
 		id: "admin-section",
